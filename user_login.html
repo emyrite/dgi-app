@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Connexion Utilisateur - DGI</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+    <form class="login-container" method="post" action="backend/user_login.php">
+        <h2>Connexion Utilisateur</h2>
+        <div id="error-message" style="color:#ef4444; margin-bottom:1rem; display:none;"></div>
+        <label>Email</label>
+        <input type="email" name="email" required>
+        <label>Mot de passe</label>
+        <input type="password" name="password" required>
+        <div class="form-group" style="margin-bottom: 1.2rem;">
+            <label for="captcha">Code de sécurité</label>
+            <div style="display:flex;align-items:center;gap:0.6rem;">
+                <img src="captcha.php" id="captcha-img" alt="captcha" style="border-radius:0.4rem;box-shadow:0 1px 6px #e0e0e0;">
+                <button type="button" onclick="document.getElementById('captcha-img').src='captcha.php?'+Math.random()" style="padding:0.4rem 0.7rem;font-size:1.1rem;background:#f1f5f9;color:#2563eb;border:none;border-radius:0.4rem;cursor:pointer;">↻</button>
+            </div>
+            <input type="text" id="captcha" name="captcha" required autocomplete="off" maxlength="5" style="margin-top:0.5rem;letter-spacing:0.18em;text-align:center;font-size:1.12rem;">
+        </div>
+        <button type="submit">Se connecter</button>
+    </form>
+    <script>
+    // Affiche le message d'erreur si ?error=1 dans l'URL
+    if(window.location.search.includes('error=1')) {
+        document.getElementById('error-message').textContent = 'Identifiants incorrects';
+        document.getElementById('error-message').style.display = 'block';
+    }
+    </script>
+</body>
+</html> 

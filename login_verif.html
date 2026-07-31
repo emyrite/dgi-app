@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Connexion requise - DGI</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+    <form class="login-container" method="post" action="backend/login_verif.php">
+        <h2>Connexion requise</h2>
+        <div id="error-message" style="color:#ef4444; margin-bottom:1rem; display:none;"></div>
+        <label>Email</label>
+        <input type="email" name="email" required autocomplete="username">
+        <label>Mot de passe</label>
+        <input type="password" name="password" required autocomplete="current-password">
+        <button type="submit">Se connecter</button>
+    </form>
+    <script>
+    // Affiche le message d'erreur si ?error=1 dans l'URL
+    if(window.location.search.includes('error=1')) {
+        document.getElementById('error-message').textContent = 'Identifiants incorrects';
+        document.getElementById('error-message').style.display = 'block';
+    }
+    if(window.location.search.includes('error=stmt')) {
+        document.getElementById('error-message').textContent = 'Erreur technique, réessayez plus tard.';
+        document.getElementById('error-message').style.display = 'block';
+    }
+    </script>
+</body>
+</html> 

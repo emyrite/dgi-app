@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Connexion Admin - DGI</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(180deg, #f5f7fa 0%, #c3cfe2 100%);
+            font-family: 'Montserrat', Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .login-container {
+            background: #fff;
+            padding: 2.5rem 2rem 2rem 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+            max-width: 350px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .logo {
+            width: 90px;
+            margin-bottom: 1.5rem;
+        }
+        h2 {
+            margin-bottom: 1.5rem;
+            color: #1a2956;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        .form-group {
+            width: 100%;
+            margin-bottom: 1.2rem;
+        }
+        label {
+            display: block;
+            margin-bottom: 0.4rem;
+            color: #222;
+            font-weight: 500;
+        }
+        input[type="text"], input[type="email"], input[type="password"] {
+            width: 100%;
+            padding: 0.7rem;
+            border-radius: 0.5rem;
+            border: 1px solid #c3cfe2;
+            font-size: 1rem;
+            background: #f5f7fa;
+            margin-bottom: 0.2rem;
+        }
+        button[type="submit"] {
+            width: 100%;
+            padding: 0.8rem;
+            background: #222;
+            color: #fff;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+        }
+        button[type="submit"]:hover {
+            background: #0077b6;
+            transform: translateY(-2px) scale(1.03);
+        }
+    </style>
+</head>
+<body>
+    <form class="login-container" method="post" action="backend/admin_login.php" autocomplete="off">
+        <img src="assets/logo.png" alt="Logo DGI" class="logo">
+        <h2>Connexion Admin</h2>
+        <div class="form-group">
+            <label for="id">ID Admin</label>
+            <input type="text" id="id" name="id" required autocomplete="off">
+        </div>
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required autocomplete="username">
+        </div>
+        <div class="form-group">
+            <label for="password">Mot de passe</label>
+            <input type="password" id="password" name="password" required autocomplete="current-password">
+        </div>
+        <div class="form-group" style="margin-bottom: 1.2rem;">
+            <label for="captcha">Code de sécurité</label>
+            <div style="display:flex;align-items:center;gap:0.6rem;">
+                <img src="captcha.php" id="captcha-img" alt="captcha" style="border-radius:0.4rem;box-shadow:0 1px 6px #e0e0e0;">
+                <button type="button" onclick="document.getElementById('captcha-img').src='captcha.php?'+Math.random()" style="padding:0.4rem 0.7rem;font-size:1.1rem;background:#f1f5f9;color:#2563eb;border:none;border-radius:0.4rem;cursor:pointer;">↻</button>
+            </div>
+            <input type="text" id="captcha" name="captcha" required autocomplete="off" maxlength="5" style="margin-top:0.5rem;letter-spacing:0.18em;text-align:center;font-size:1.12rem;">
+        </div>
+        <button type="submit">Se connecter</button>
+    </form>
+    <a href="index.html" style="display:block;text-align:center;margin-top:1.3rem;color:#2563eb;font-weight:600;text-decoration:none;font-size:1.05rem;transition:color 0.15s;">&larr; Retour au menu</a>
+</body>
+</html> 

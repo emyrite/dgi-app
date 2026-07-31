@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>DGI Paiement - Vérification de Paiement Fonciers</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(180deg, #f5f7fa 0%, #c3cfe2 100%);
+            font-family: 'Montserrat', Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .logo {
+            margin-bottom: 40px;
+            width: 120px;
+            height: auto;
+        }
+        .main-menu {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+        nav {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        .menu-link {
+            background: #222;
+            color: #fff;
+            font-size: 2rem;
+            font-weight: 700;
+            padding: 22px 80px;
+            border: none;
+            border-radius: 8px;
+            margin: 0;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            text-align: center;
+            display: block;
+        }
+        .menu-link:hover, .menu-link:focus {
+            background: #0077b6;
+            color: #fff;
+            transform: translateY(-2px) scale(1.04);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+        }
+        .menu-link:active {
+            background: #023e8a;
+        }
+        @media (max-width: 600px) {
+            .menu-link {
+                font-size: 1.2rem;
+                padding: 16px 30px;
+            }
+            .logo {
+                width: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <img src="assets/logo3.png" alt="Logo DGI" class="logo">
+    <div class="main-menu">
+        <nav>
+            <a class="menu-link" href="https://www.tax.gov.ma/wps/portal/DGI/Accueil?classic=1" target="_blank">Accueil</a>
+            <a class="menu-link" href="verifier_paiement.php">Vérifier un paiement foncier</a>
+            <a class="menu-link" href="admin_login.html">Administration</a>
+            <a class="menu-link" href="https://www.tax.gov.ma/wps/portal/DGI/Nous-contacter" target="_blank">Contact</a>
+        </nav>
+    </div>
+    <script src="assets/js/app.js"></script>
+</body>
+</html>

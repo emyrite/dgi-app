@@ -1,0 +1,6 @@
+.DS_Store
+.vscode/
+vendor/
+tmp/
+composer.phar
+
